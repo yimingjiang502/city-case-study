@@ -1,0 +1,65 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《社交厂》运转机制</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #000; color: #fff; font: 16px/1.5 system-ui, sans-serif }
+  main { min-height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; padding-block: 12px }
+  header, footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-inline: 4.7% }
+  h1 { margin: 0; font-size: clamp(16px, 2.5vw, 28px); font-weight: 500 }
+  a { color: inherit; text-underline-offset: 4px }
+  button { font: inherit; color: inherit; background: transparent; border: 1px solid #666; padding: 5px 12px; cursor: pointer }
+  button:disabled { opacity: .45; cursor: default }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 3px }
+  .slide { display: grid; width: 100%; place-items: center; border: 0; padding: 0 }
+  .slide img { display: block; width: 100%; max-height: calc(100svh - 120px); object-fit: contain }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>《社交厂》运转机制</h1><a href="video.html#demo">返回详情</a></header>
+  <button class="slide" id="slide" type="button" aria-label="下一张">
+    <img id="diagram" src="assets/mechanism-1.png" alt="空间构成">
+  </button>
+  <footer>
+    <button id="previous" type="button" disabled>上一张</button>
+    <span id="counter" aria-live="polite">1 / 7</span>
+    <button id="next" type="button">下一张</button>
+  </footer>
+</main>
+<script>
+const labels = ['空间构成', '动线引导', '互动节点', '声音传递', '多点互动', '社交生成', '九种互动体验总览'];
+const diagram = document.querySelector('#diagram');
+const slide = document.querySelector('#slide');
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const counter = document.querySelector('#counter');
+let index = 0;
+
+function show(position) {
+  if (position < 0 || position >= labels.length) return;
+  index = position;
+  diagram.src = index === labels.length - 1
+    ? 'assets/mechanism-overview.jpg'
+    : 'assets/mechanism-' + (index + 1) + '.png';
+  diagram.alt = labels[index];
+  counter.textContent = (index + 1) + ' / ' + labels.length;
+  previous.disabled = index === 0;
+  next.disabled = index === labels.length - 1;
+  slide.setAttribute('aria-label', next.disabled ? '回到第一张' : '下一张');
+}
+slide.addEventListener('click', () => show(next.disabled ? 0 : index + 1));
+next.addEventListener('click', () => show(index + 1));
+previous.addEventListener('click', () => show(index - 1));
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === 'ArrowRight') show(index + 1);
+  if (event.key === 'ArrowLeft') show(index - 1);
+});
+</script>
+</body>
+</html>
+

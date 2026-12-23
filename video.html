@@ -1,0 +1,195 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《社交厂》 · 城市案例研究</title>
+<style>
+  :root { color-scheme: dark; font-family: "Microsoft YaHei", system-ui, sans-serif; background: #000; color: #fff }
+  * { box-sizing: border-box }
+  body { margin: 0 }
+  .detail-page { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)) }
+  .detail-page::after { content: "" }
+  .intro { min-height: 49svh; display: grid; grid-template-rows: auto auto 1fr; gap: 22px; padding: clamp(24px, 4vw, 68px) 4.7% clamp(22px, 3vw, 50px) }
+  .heading, .summary { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap }
+  h1 { margin: 0; font-size: clamp(34px, 6vw, 96px); font-weight: 550; line-height: 1.05; letter-spacing: -.045em }
+  p { margin: 0 }
+  .english-title { margin-top: 12px; color: #d1d1d1; font-size: clamp(16px, 2vw, 32px); letter-spacing: .04em }
+  a { color: inherit; text-decoration: none }
+  a:hover { text-decoration: underline; text-underline-offset: 5px }
+  a:focus-visible { outline: 2px solid white; outline-offset: 5px }
+  .summary { color: #c9c9c9 }
+  .jump { align-self: end; justify-self: center }
+  .film-frame { width: 84%; height: min(73.6vw, 720px); margin-inline: auto; overflow: hidden; background: #000 }
+  .film-frame video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center }
+  .detail-content { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: start; gap: clamp(48px, 9vw, 180px); padding: clamp(80px, 12vw, 215px) 4.7% max(16px, calc(clamp(155px, 20vw, 330px) - 170px)) }
+  .detail-copy h2, .urban-copy h2 { margin: 0 0 22px; font-size: clamp(20px, 2.25vw, 38px); font-weight: 500; line-height: 1.12 }
+  .detail-copy p { max-width: 34em; font-size: clamp(14px, 1.15vw, 18px); line-height: 1.75 }
+  .detail-photos { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; aspect-ratio: 3 / 2; gap: 12.5%; padding: 5.5%; background: #171717 }
+  .detail-photos img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover }
+  @media (max-width: 720px) { .detail-content { grid-template-columns: 1fr; gap: 32px } }
+  .urban-context { display: grid; grid-template-columns: minmax(0, 47%) minmax(0, 29%); justify-content: space-between; align-items: start; gap: 8%; padding: clamp(32px, 5.5vw, 115px) 2.4% calc(clamp(44px, 4.5vw, 72px) + 140px) }
+  .urban-comparison { --split: 50%; position: relative; aspect-ratio: 3 / 2; margin: 0; overflow: hidden; background: #171717 }
+  .urban-comparison img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+  .urban-comparison .metro { clip-path: inset(0 calc(100% - var(--split)) 0 0) }
+  .urban-comparison .divider { position: absolute; inset-block: 0; left: var(--split); width: 1px; background: #fff; pointer-events: none }
+  .urban-comparison .divider::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #eee; color: #222; white-space: pre; font: 20px/1 system-ui, sans-serif }
+  .urban-comparison input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize }
+  .urban-comparison:focus-within { outline: 2px solid white; outline-offset: 4px }
+  .urban-copy { text-align: right; font-size: clamp(14px, 1.3vw, 24px); line-height: 1.65 }
+  .urban-copy p + p { margin-top: 1em }
+  .urban-copy ul { list-style: none; padding: 0; margin: .65em 0 0 }
+  .urban-copy li + li { margin-top: .45em }
+  @media (max-width: 720px) {
+    .urban-context { grid-template-columns: 1fr; gap: 28px; padding-inline: 4.7% }
+    .urban-copy { text-align: left }
+  }
+  .demo-film { width: 100%; padding: clamp(24px, 4vw, 84px) 8%; background: #000 }
+  .demo-film a { display: block; position: relative; cursor: pointer }
+  .demo-film a span { position: absolute; right: 4.7%; bottom: 5%; padding: 8px 14px; background: #000b; color: #fff }
+  .demo-film img { display: block; width: 100%; height: auto; max-height: 90svh; object-fit: contain }
+  .experience { max-width: 760px; margin: 0 auto; padding: clamp(38px, 6vw, 96px) 4.7% clamp(65px, 10vw, 150px) }
+  .experience h2 { margin: 0 0 20px; font-size: clamp(20px, 2.25vw, 38px); font-weight: 500; line-height: 1.12 }
+  .experience p { font-size: clamp(14px, 1.15vw, 18px); line-height: 1.75 }
+  .evaluation { display: grid; grid-template-columns: minmax(0, 39%) minmax(0, 33%); justify-content: space-between; align-items: start; padding: clamp(42px, 7vw, 125px) 2.4% clamp(64px, 9vw, 165px) }
+  .evaluation h2 { margin: 0 0 22px; font-size: clamp(20px, 2.25vw, 38px); font-weight: 500; line-height: 1.15 }
+  .evaluation p { font-size: clamp(14px, 1.15vw, 18px); line-height: 1.75 }
+  .evaluation p + p { margin-top: 1em }
+  .evaluation figure { margin: 0 }
+  .evaluation img { display: block; width: 100%; height: auto }
+  @media (max-width: 720px) { .evaluation { grid-template-columns: 1fr; gap: 30px; padding-inline: 4.7% } }
+  .future-city { display: grid; grid-template-columns: minmax(0, 33%) minmax(0, 49%); justify-content: space-between; align-items: start; padding: 0 2.4% clamp(66px, 10vw, 170px) }
+  .future-images { display: grid; gap: clamp(32px, 6vw, 120px); margin: 0 }
+  .future-images img { display: block; width: 100%; height: auto }
+  .future-copy { padding-top: clamp(48px, 12vw, 250px) }
+  .future-copy h2 { margin: 0 0 22px; font-size: clamp(20px, 2.25vw, 38px); font-weight: 500; line-height: 1.15 }
+  .future-copy p { font-size: clamp(14px, 1.15vw, 18px); line-height: 1.75 }
+  .future-copy p + p { margin-top: 1em }
+  @media (max-width: 720px) { .future-city { grid-template-columns: 1fr; gap: 30px; padding-inline: 4.7% } .future-copy { grid-row: 1; padding-top: 0 } }
+</style>
+</head>
+<body>
+<main class="detail-page">
+<div>
+  <header class="intro">
+    <div class="heading"><div><h1>《社交厂》</h1><p class="english-title" lang="en">Social Network Factory</p></div><a href="index.html#cover">返回封面 ↗</a></div>
+    <div class="summary"><p>城市案例研究</p><p>公共空间与公众体验</p></div>
+    <a class="jump" href="#project-details">更多详情 ↓</a>
+  </header>
+  <div class="film-frame">
+  <video id="film" autoplay muted loop playsinline preload="auto" aria-label="《社交厂》案例视频">
+    <source src="assets/cover.mp4" type="video/mp4">
+  </video>
+  </div>
+  <section class="detail-content" id="project-details" aria-labelledby="detail-title">
+    <div class="detail-copy">
+      <h2 id="detail-title" lang="en">What Is the Project?</h2>
+      <p>《社交厂》是由众建筑设计、位于深圳蛇口海上世界文化艺术中心的互动公共艺术装置。作品结合蛇口的工业文化，将红色管道、喇叭与空间结构进行重组，为城市居民、游客及亲子家庭提供交流、游戏与休憩的公共空间。</p>
+    </div>
+    <figure class="detail-photos">
+      <img src="assets/social-factory-overview.jpg" width="1062" height="711" loading="lazy" alt="海上世界文化艺术中心外草坪上的《社交厂》红色管道装置全景">
+      <img src="assets/social-factory-interaction.jpg" width="1206" height="885" loading="lazy" alt="参观者在《社交厂》的红色管道喇叭旁互动">
+    </figure>
+  </section>
+  <section class="urban-context" aria-labelledby="urban-title">
+    <figure class="urban-comparison">
+      <img src="assets/urban-crossing.jpg" alt="行人穿过城市路口" loading="lazy">
+      <img class="metro" src="assets/urban-metro.jpg" alt="地铁车厢内低头看手机的乘客" loading="lazy">
+      <span class="divider" aria-hidden="true"></span>
+      <input id="urban-split" type="range" min="0" max="100" value="50" aria-label="调整地铁与街道人流照片的对照位置">
+    </figure>
+    <div class="urban-copy">
+      <h2 id="urban-title" lang="en">What Problems Does It Address?</h2>
+      <p>深圳是一座人口流动性强、生活节奏快、高度数字化的城市。人与人虽然在物理空间上高度聚集，却未必能够建立有效的情感连接。</p>
+      <p>《社交厂》回应了三个潜在的城市痛点：</p>
+      <ul>
+        <li>社会需求：陌生人之间缺少自然交流的机会。</li>
+        <li>空间需求：效率导向的城市空间缺少让人主动停留的理由。</li>
+        <li>文化需求：快速城市发展中，本土工业文化需要新的表达方式。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="demo-film" id="demo" aria-label="《社交厂》运转机制演示">
+    <a id="demo-link" href="demo.html" aria-label="打开演示视频页">
+      <img src="assets/mechanism-overview.jpg" width="1206" height="830" loading="lazy" alt="《社交厂》九种互动体验示意图">
+      <span>查看运转机制演示 ↗</span>
+    </a>
+  </section>
+  <section class="experience" lang="en" aria-labelledby="experience-title">
+    <h2 id="experience-title">How Does It Create an Experience?</h2>
+    <p>The bright red horns catch the attention of passersby and invite them to approach. Visitors can speak into one horn and listen at another, discovering how sound travels through the pipes. A voice heard from across the structure gives people a reason to pause, respond, and play together.</p>
+  </section>
+  <section class="evaluation" aria-labelledby="evaluation-title">
+    <div>
+      <h2 id="evaluation-title" lang="en">What Are Its Strengths and Limitations?</h2>
+      <p><strong>特点：</strong>利用简单的物理技术创造互动体验，将公共艺术从观赏对象转变为人与人之间的交流媒介，同时保留深圳本土工业文化特色。</p>
+      <p><strong>局限：</strong>互动形式相对固定，新鲜感可能逐渐消失；短暂的趣味互动也不一定能够转化为长期的社会关系。</p>
+    </div>
+    <figure>
+      <img src="assets/social-factory-elevation.jpg" width="510" height="702" loading="lazy" alt="《社交厂》装置立面图">
+    </figure>
+  </section>
+  <section class="future-city" id="future-city-2035" aria-labelledby="future-city-title">
+    <figure class="future-images">
+      <img src="assets/future-city-patterns.jpg" width="1206" height="760" loading="lazy" alt="不同色彩和纹理的织物图案拼贴">
+      <img src="assets/future-city-prints.jpg" width="1206" height="972" loading="lazy" alt="以 The Story of Prints 为题的印花设计图">
+    </figure>
+    <div class="future-copy">
+      <h2 id="future-city-title" lang="en">05. What Can Future City 2035 Learn from It?</h2>
+      <p>未来城市不应只追求交通、经济与信息传递的效率，也应该关注人的情感需求与社会关系。</p>
+      <p>可以借鉴《社交厂》的设计逻辑，结合智能感知、实时反馈与公众共创技术，建设能够持续激发人与人交流的公共艺术空间。</p>
+      <p><strong>可迁移的设计原则：</strong>不直接设计社交行为，而是设计社交自然发生的条件。</p>
+    </div>
+  </section>
+</div>
+</main>
+<script>
+const film = document.querySelector('#film');
+const start = Number(new URLSearchParams(location.search).get('t'));
+function resumeFromCover() {
+  if (Number.isFinite(start) && start > 0 && start < film.duration) film.currentTime = start;
+}
+if (film.readyState >= 1) resumeFromCover();
+else film.addEventListener('loadedmetadata', resumeFromCover, {once: true});
+const urbanSplit = document.querySelector('#urban-split');
+urbanSplit.addEventListener('input', () => {
+  urbanSplit.parentElement.style.setProperty('--split', urbanSplit.value + '%');
+});
+</script>
+<script src="assets/detail-reveal.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
